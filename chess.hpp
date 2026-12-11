@@ -6,7 +6,7 @@ namespace chess
 {
     using Index = std::size_t;
 
-    using Vector2D = struct
+    struct Vector2D
     {
         std::int32_t x;
         std::int32_t y;
@@ -17,7 +17,7 @@ namespace chess
     Vector2D operator-(const Vector2D& a);
     Vector2D operator-(const Vector2D& a, const Vector2D& b);
 
-    using PieceKind = enum : std::uint8_t
+    enum class PieceKind : std::uint8_t
     {
         PAWN  ,
         ROOK  ,
@@ -27,13 +27,13 @@ namespace chess
         KING  ,
     };
 
-    using PlayerKind = enum : std::uint8_t
+    enum class PlayerKind : std::uint8_t
     {
         WHITE,
         BLACK,
     };
 
-    class Piece
+    struct Piece
     {
         public:
              Piece (Vector2D pos, PieceKind piece_kind, PlayerKind player_kind);
@@ -70,8 +70,6 @@ namespace chess
              Board ();
             ~Board () = default;
             bool move_piece (Vector2D old_pos, Vector2D new_pos);
-            bool add_piece (Piece piece);
-            bool remove_piece (Vector2D pos);
 
         private:
             // bool board_active = true;
@@ -85,6 +83,9 @@ namespace chess
             bool move_piece_knight (Index piece_index, Vector2D old_pos, Vector2D new_pos);
             bool move_piece_queen  (Index piece_index, Vector2D old_pos, Vector2D new_pos);
             bool move_piece_king   (Index piece_index, Vector2D old_pos, Vector2D new_pos);
+
+            bool add_piece    (Piece piece);
+            bool remove_piece (Vector2D pos);
 
             Piece get_piece_from_index (Index piece_index);
             void  set_piece_from_index (Index piece_index, Piece piece);

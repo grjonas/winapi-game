@@ -347,12 +347,12 @@ namespace chess
         bool result = false;
         switch (piece.get_piece_kind())
         {
-            case PAWN  : result = move_piece_pawn   (piece_index, old_pos, new_pos); break;
-            case ROOK  : result = move_piece_rook   (piece_index, old_pos, new_pos); break;
-            case BISHOP: result = move_piece_bishop (piece_index, old_pos, new_pos); break;
-            case KNIGHT: result = move_piece_knight (piece_index, old_pos, new_pos); break;
-            case QUEEN : result = move_piece_queen  (piece_index, old_pos, new_pos); break;
-            case KING  : result = move_piece_king   (piece_index, old_pos, new_pos); break;
+            case PieceKind::PAWN  : result = move_piece_pawn   (piece_index, old_pos, new_pos); break;
+            case PieceKind::ROOK  : result = move_piece_rook   (piece_index, old_pos, new_pos); break;
+            case PieceKind::BISHOP: result = move_piece_bishop (piece_index, old_pos, new_pos); break;
+            case PieceKind::KNIGHT: result = move_piece_knight (piece_index, old_pos, new_pos); break;
+            case PieceKind::QUEEN : result = move_piece_queen  (piece_index, old_pos, new_pos); break;
+            case PieceKind::KING  : result = move_piece_king   (piece_index, old_pos, new_pos); break;
             default:
                 UNREACHABLE;
         }
@@ -363,6 +363,18 @@ namespace chess
                 PlayerKind::BLACK;
 
         return result;
+    }
+
+    bool Board::add_piece (Piece piece)
+    {
+        auto opt_piece_index = get_piece_index_from_pos(piece.get_pos());
+        if (opt_piece_index != std::nullopt)
+        {
+            return false;
+        }
+
+        this->pieces.push_back(piece);
+        return true;
     }
 
     bool Board::remove_piece (Vector2D pos)
@@ -399,18 +411,6 @@ namespace chess
         }
 
         return std::nullopt;
-    }
-
-    bool Board::add_piece (Piece piece)
-    {
-        auto opt_piece_index = get_piece_index_from_pos(piece.get_pos());
-        if (opt_piece_index != std::nullopt)
-        {
-            return false;
-        }
-
-        this->pieces.push_back(piece);
-        return true;
     }
 
     void Board::remove_piece_from_index (Index piece_index)
