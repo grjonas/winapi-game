@@ -33,7 +33,7 @@ namespace chess
         BLACK,
     };
 
-    struct Piece
+    class Piece
     {
         public:
              Piece (Vector2D pos, PieceKind piece_kind, PlayerKind player_kind);
@@ -64,15 +64,27 @@ namespace chess
             state;
     };
 
+    enum class BoardStateChange : std::uint8_t
+    {
+        MOVE_FAILED,
+        MOVE_SUCCESSFUL,
+        WHITE_IS_MATED,
+        BLACK_IS_MATED,
+        WHITE_WON,
+        BLACK_WON,
+        GAME_HAS_ALREADY_ENDED
+    };
+
     class Board
     {
         public:
              Board ();
             ~Board () = default;
-            bool move_piece (Vector2D old_pos, Vector2D new_pos);
+            BoardStateChange move_piece (Vector2D old_pos, Vector2D new_pos);
+            PlayerKind get_current_player();
 
         private:
-            // bool board_active = true;
+            bool board_active = true;
             PlayerKind curr_player = PlayerKind::WHITE;
             std::vector<Piece> pieces {};
             Vector2D board_size { 8, 8 };
@@ -83,6 +95,12 @@ namespace chess
             bool move_piece_knight (Index piece_index, Vector2D old_pos, Vector2D new_pos);
             bool move_piece_queen  (Index piece_index, Vector2D old_pos, Vector2D new_pos);
             bool move_piece_king   (Index piece_index, Vector2D old_pos, Vector2D new_pos);
+
+            bool move_piece_inner(Index piece_index, Vector2D old_pos, Vector2D new_pos);
+            bool are_positions_within_board(Vector2D old_pos, Vector2D new_pos);
+            bool can_player_move_piece(Index piece_index);
+            void swap_player_kind();
+            bool has_king(PlayerKind player_kind);
 
             bool add_piece    (Piece piece);
             bool remove_piece (Vector2D pos);

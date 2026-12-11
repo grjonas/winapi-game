@@ -323,46 +323,105 @@ namespace chess
         return true;
     }
 
-    bool Board::move_piece (Vector2D old_pos, Vector2D new_pos)
+    BoardStateChange Board::move_piece (Vector2D old_pos, Vector2D new_pos)
     {
-        Index piece_index;
+        if (!this->board_active)
+            return BoardStateChange::GAME_HAS_ALREADY_ENDED;
 
         auto opt_piece = get_piece_index_from_pos(old_pos);
         if (!opt_piece.has_value())
+            return BoardStateChange::MOVE_FAILED;
+
+        Index piece_index = opt_piece.value();
+
+        if (!are_positions_within_board(old_pos, new_pos))
+            return BoardStateChange::MOVE_FAILED;
+
+        if (!can_player_move_piece(piece_index))
+            return BoardStateChange::MOVE_FAILED;
+
+        if (!move_piece_inner(piece_index, old_pos, new_pos))
+            return BoardStateChange::MOVE_FAILED;
+
+        swap_player_kind();
+
+        // if (is_player_being_mated(this->curr_player))
+        // {
+        //     return this->curr_player == PlayerKind::WHITE
+        //         ? BoardStateChange::WHITE_IS_MATED
+        //         : BoardStateChange::BLACK_IS_MATED
+        //         ;
+        // }
+
+        if (!has_king(this->curr_player))
         {
-            return false;
+            this->board_active = false;
+            return this->curr_player == PlayerKind::WHITE
+                ? BoardStateChange::BLACK_WON
+                : BoardStateChange::WHITE_WON
+                ;
         }
-        piece_index = opt_piece.value();
+
+        return BoardStateChange::MOVE_SUCCESSFUL;
+    }
+
+    bool Board::move_piece_inner(Index piece_index, Vector2D old_pos, Vector2D new_pos) 
+    {
         Piece piece = get_piece_from_index(piece_index);
-
-        if (new_pos.x < 0
-                || this->board_size.x <= new_pos.x
-                || new_pos.y < 0
-                || this->board_size.y <= new_pos.y)
-            return false;
-
-        if (piece.get_player_kind() != this->curr_player)
-            return false;
-
-        bool result = false;
         switch (piece.get_piece_kind())
         {
-            case PieceKind::PAWN  : result = move_piece_pawn   (piece_index, old_pos, new_pos); break;
-            case PieceKind::ROOK  : result = move_piece_rook   (piece_index, old_pos, new_pos); break;
-            case PieceKind::BISHOP: result = move_piece_bishop (piece_index, old_pos, new_pos); break;
-            case PieceKind::KNIGHT: result = move_piece_knight (piece_index, old_pos, new_pos); break;
-            case PieceKind::QUEEN : result = move_piece_queen  (piece_index, old_pos, new_pos); break;
-            case PieceKind::KING  : result = move_piece_king   (piece_index, old_pos, new_pos); break;
+            case PieceKind::PAWN  : return move_piece_pawn   (piece_index, old_pos, new_pos);
+            case PieceKind::ROOK  : return move_piece_rook   (piece_index, old_pos, new_pos);
+            case PieceKind::BISHOP: return move_piece_bishop (piece_index, old_pos, new_pos);
+            case PieceKind::KNIGHT: return move_piece_knight (piece_index, old_pos, new_pos);
+            case PieceKind::QUEEN : return move_piece_queen  (piece_index, old_pos, new_pos);
+            case PieceKind::KING  : return move_piece_king   (piece_index, old_pos, new_pos);
             default:
                 UNREACHABLE;
         }
+    }
 
+    bool Board::are_positions_within_board(Vector2D old_pos, Vector2D new_pos)
+    {
+        return (new_pos.x >= 0
+            || this->board_size.x > new_pos.x
+            || new_pos.y >= 0
+            || this->board_size.y > new_pos.y)
+            && (old_pos.x >= 0
+            || this->board_size.x > old_pos.x
+            || old_pos.y >= 0
+            || this->board_size.y > old_pos.y);
+    }
+
+    bool Board::can_player_move_piece(Index piece_index)
+    {
+        Piece piece = get_piece_from_index(piece_index);
+        return piece.get_player_kind() == this->curr_player;
+    }
+
+    void Board::swap_player_kind()
+    {
         this->curr_player =
             (this->curr_player == PlayerKind::BLACK) ?
                 PlayerKind::WHITE :
                 PlayerKind::BLACK;
+    }
 
-        return result;
+    bool Board::has_king(PlayerKind player_kind)
+    {
+        for (Piece piece : pieces)
+        {
+            if (piece.get_player_kind() == player_kind
+                && piece.get_piece_kind() == PieceKind::KING)
+                return true;
+        }
+
+        return false;
+    }
+
+    PlayerKind Board::get_current_player()
+    {
+        return this->curr_player;
     }
 
     bool Board::add_piece (Piece piece)
