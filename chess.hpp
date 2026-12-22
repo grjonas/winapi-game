@@ -39,15 +39,15 @@ namespace chess
              Piece (Vector2D pos, PieceKind piece_kind, PlayerKind player_kind);
             ~Piece () = default;
 
-            inline Vector2D    get_pos ();
-            inline PieceKind&  get_piece_kind ();
-            inline PlayerKind& get_player_kind ();
-            inline void set_pos (Vector2D pos);
-            inline void set_piece_kind (PieceKind  piece_kind );
-            inline void set_player_kind (PlayerKind player_kind);
+            Vector2D    get_pos ();
+            PieceKind&  get_piece_kind ();
+            PlayerKind& get_player_kind ();
+            void set_pos (Vector2D pos);
+            void set_piece_kind (PieceKind  piece_kind );
+            void set_player_kind (PlayerKind player_kind);
 
             // Piece specific
-            inline bool get_pawn_has_moved();
+            bool get_pawn_has_moved();
 
         private:
             Vector2D   pos;

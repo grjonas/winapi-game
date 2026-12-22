@@ -34,38 +34,38 @@ namespace chess
         set_player_kind(player_kind);
     }
 
-    inline Vector2D Piece::get_pos ()
+    Vector2D Piece::get_pos ()
     {
         return this->pos;
     }
 
-    inline PieceKind& Piece::get_piece_kind ()
+    PieceKind& Piece::get_piece_kind ()
     {
         return this->piece_kind;
     }
 
-    inline PlayerKind& Piece::get_player_kind ()
+    PlayerKind& Piece::get_player_kind ()
     {
         return this->player_kind;
     }
 
-    inline void Piece::set_pos (Vector2D pos)
+    void Piece::set_pos (Vector2D pos)
     {
         this->pos = pos;
     }
 
-    inline void Piece::set_piece_kind (PieceKind  piece_kind )
+    void Piece::set_piece_kind (PieceKind  piece_kind )
     {
         state.pawn.has_moved = false;
         this->piece_kind = piece_kind;
     }
 
-    inline void Piece::set_player_kind (PlayerKind player_kind)
+    void Piece::set_player_kind (PlayerKind player_kind)
     {
         this->player_kind = player_kind;
     }
 
-    inline bool Piece::get_pawn_has_moved ()
+    bool Piece::get_pawn_has_moved ()
     {
         assert(this->piece_kind == PieceKind::PAWN);
         return this->state.pawn.has_moved;
@@ -97,23 +97,23 @@ namespace chess
         add_piece_white(1, 7, PieceKind::PAWN  );
 
         // Black
-        add_piece_white(6, 0, PieceKind::PAWN  );
-        add_piece_white(6, 1, PieceKind::PAWN  );
-        add_piece_white(6, 2, PieceKind::PAWN  );
-        add_piece_white(6, 3, PieceKind::PAWN  );
-        add_piece_white(6, 4, PieceKind::PAWN  );
-        add_piece_white(6, 5, PieceKind::PAWN  );
-        add_piece_white(6, 6, PieceKind::PAWN  );
-        add_piece_white(6, 7, PieceKind::PAWN  );
+        add_piece_black(6, 0, PieceKind::PAWN  );
+        add_piece_black(6, 1, PieceKind::PAWN  );
+        add_piece_black(6, 2, PieceKind::PAWN  );
+        add_piece_black(6, 3, PieceKind::PAWN  );
+        add_piece_black(6, 4, PieceKind::PAWN  );
+        add_piece_black(6, 5, PieceKind::PAWN  );
+        add_piece_black(6, 6, PieceKind::PAWN  );
+        add_piece_black(6, 7, PieceKind::PAWN  );
 
-        add_piece_white(7, 0, PieceKind::ROOK  );
-        add_piece_white(7, 1, PieceKind::KNIGHT);
-        add_piece_white(7, 2, PieceKind::BISHOP);
-        add_piece_white(7, 3, PieceKind::KING  );
-        add_piece_white(7, 4, PieceKind::QUEEN );
-        add_piece_white(7, 5, PieceKind::BISHOP);
-        add_piece_white(7, 6, PieceKind::KNIGHT);
-        add_piece_white(7, 7, PieceKind::ROOK  );
+        add_piece_black(7, 0, PieceKind::ROOK  );
+        add_piece_black(7, 1, PieceKind::KNIGHT);
+        add_piece_black(7, 2, PieceKind::BISHOP);
+        add_piece_black(7, 3, PieceKind::KING  );
+        add_piece_black(7, 4, PieceKind::QUEEN );
+        add_piece_black(7, 5, PieceKind::BISHOP);
+        add_piece_black(7, 6, PieceKind::KNIGHT);
+        add_piece_black(7, 7, PieceKind::ROOK  );
     }
 #undef add_piece_white
 #undef add_piece_black

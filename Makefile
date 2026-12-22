@@ -11,7 +11,7 @@ OPTIONS = \
 
 EXEC = main
 
-all: $(EXEC)
+all:
 	g++ \
 	$(FILES) \
 	$(OPTIONS) \
